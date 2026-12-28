@@ -1,31 +1,36 @@
 {% set name = "click-aliases" %}
-{% set version = "1.0.1" %}
+{% set version = "1.0.7" %}
 
 package:
   name: "{{ name|lower }}"
   version: "{{ version }}"
 
 source:
-  url: "https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz"
-  sha256: f48012077e0788eb02f4f8ee458fef3601873fec6c998e9ea8b4554394e705a3
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/click_aliases-{{ version }}.tar.gz
+  sha256: 507d6a6cf9001bf8838fe7f58a37651a25cbc5cc25421c5aeab6727a9397f7b5
 
 build:
   number: 0
   noarch: python
-  script: "{{ PYTHON }} -m pip install . -vv"
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
 requirements:
   host:
-    - click
+    - python {{ python_min }}
     - pip
-    - python >=3
+    - poetry-core
   run:
-    - click
-    - python >=3
+    - python >={{ python_min }}
+    - click >=8.1.7,<9.0.0
 
 test:
   imports:
     - click_aliases
+  commands:
+    - pip check
+  requires:
+    - pip
+    - python {{ python_min }}
 
 about:
   home: "https://github.com/click-contrib/click-aliases"
